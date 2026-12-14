@@ -37,8 +37,10 @@
   .cats button:hover{color:var(--ink);background:var(--bg)}
   .cats button.on{color:var(--ink);background:var(--blush);font-weight:600}
   .cats sup{font-size:10px;margin-left:2px;opacity:.6}
-  .cta{height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}
+  .cta{height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s}
   .cta:hover{background:var(--rose)}
+  .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .cta--ghost:hover{background:var(--bg);border-color:var(--ink);color:var(--ink)}
   .cats-m{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:20px}
   .cats-m::-webkit-scrollbar{display:none}
   .cats-m button{flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--ink2)}
@@ -90,8 +92,14 @@
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes shimmer{to{background-position:-200% 0}}
 
+  /* ── 더보기 버튼 ── */
+  .more-wrap{display:flex;justify-content:center;margin-top:48px}
+  .btn-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+  .btn-more:hover{border-color:var(--ink);background:var(--blush);transform:translateY(-1px)}
+  .btn-more span{color:var(--ink2);font-weight:500}
+
   /* ── 인터뷰 띠 ── */
-  .voices{margin:88px 0;padding:72px 0;background:var(--ink);color:#fff}
+  .voices{margin:88px 0 0;padding:72px 0;background:var(--ink);color:#fff}
   .voices .sec span{color:#ffffff80}
   .voices .sec h3 .serif{color:#E2B5AE}
   .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -104,8 +112,46 @@
   .quote h4{font-family:var(--head);font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.35;letter-spacing:-.04em}
   .quote small{font-size:14px;color:#ffffff99;line-height:1.6}
 
+  /* ── CHECK YOUR MOOD (코어밸류 테스트) ── */
+  .mood-sec{margin-top:88px;scroll-margin-top:96px}
+  .mood-head{margin-bottom:28px}
+  .mood-eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin-bottom:10px}
+  .mood-head h3{font-family:var(--head);font-size:clamp(28px,3vw,40px);font-weight:var(--hw);letter-spacing:-.045em;line-height:1.2}
+  .mood-head h3 .serif{font-style:var(--as);font-weight:var(--aw);color:var(--rose)}
+  .mood-head p{margin-top:12px;font-size:15.5px;line-height:1.65;color:var(--ink2)}
+  .mood-box{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:48px 40px;box-shadow:0 4px 24px #1d171605}
+  .mood__intro{text-align:center;padding:12px 0}
+  .mood__intro p{font-size:15.5px;line-height:1.7;color:var(--ink2);max-width:46ch;margin:0 auto 28px}
+  .mood__progress{font-size:13px;font-weight:600;color:var(--rose);text-align:center;margin-bottom:14px;letter-spacing:.04em}
+  .mood__q{text-align:center;font-family:var(--head);font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.035em;line-height:1.4;margin-bottom:32px}
+  .mood__choices{display:grid;gap:14px;max-width:600px;margin:0 auto}
+  .mood__choice{text-align:left;border:1px solid var(--line);border-radius:18px;padding:20px 24px;background:var(--bg);font-size:15px;line-height:1.55;font-weight:500;color:var(--ink);transition:border-color .2s,background .2s,transform .15s}
+  .mood__choice:hover{border-color:var(--rose);background:var(--blush);transform:translateY(-1px)}
+  .mood__choice:active{transform:scale(.99)}
+  .mood__result{text-align:center}
+  .mood__result .type-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--rose);background:var(--blush);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  .mood__result h4{font-family:var(--head);font-size:clamp(24px,3.2vw,34px);font-weight:var(--hw);letter-spacing:-.04em;margin-bottom:8px}
+  .mood__valueEn{font-size:14px;color:var(--ink2);font-style:italic;margin-bottom:24px}
+  .mood__valueDesc{text-align:left;margin:0 auto;max-width:64ch;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px 28px;font-size:15px;line-height:1.8;color:var(--ink2)}
+  .mood__actions{margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .mood__actions .cta{height:48px;padding:0 24px;font-size:14.5px}
+  .mood__explore{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+  .mood__exploreLabel{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink2);margin-bottom:16px}
+  .mood__valueSwitch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .mood__valueChip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:13px;color:var(--ink2);transition:border-color .2s,color .2s,background .2s}
+  .mood__valueChip:hover{border-color:var(--rose);color:var(--ink)}
+  .mood__valueChip.is-match{border-color:var(--rose);color:var(--rose);font-weight:600}
+  .mood__valueChip.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .mood-disclaimer{margin-top:16px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+
+  /* ── 우측 하단 플로팅 버튼 ── */
+  .mood-fab{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.02em;box-shadow:0 8px 28px rgba(29,23,22,.22);transition:transform .25s var(--ease),background .2s,opacity .25s,visibility .25s}
+  .mood-fab:hover{background:var(--rose);transform:translateY(-2px)}
+  .mood-fab__dot{width:7px;height:7px;border-radius:50%;background:#E2B5AE}
+  .mood-fab.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}
+
   /* ── 채용 ── */
-  .join{margin:96px 0 0;border-radius:32px;background:var(--blush);padding:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  .join{margin:72px 0 0;border-radius:32px;background:var(--blush);padding:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
   .join h2{font-family:var(--head);font-size:clamp(30px,4.4vw,60px);font-weight:var(--hw);letter-spacing:-.05em;line-height:1.1}
   .join h2 em{font-family:var(--accent);font-weight:var(--aw);font-style:var(--as);color:var(--rose)}
   .join p{margin-top:14px;color:#6E5652}
@@ -176,10 +222,17 @@
     .card h4,.card.wide h4{font-size:15px}
     .card .meta{font-size:12px;margin-top:10px}
     .card .tag{display:none}
-    .voices{margin:64px 0;padding:56px 0}
+    .voices{margin:64px 0 0;padding:56px 0}
     .quote{flex-direction:column;gap:16px;padding:14px}
     .quote .img{width:100%;aspect-ratio:16/10}
-    .join{padding:40px 28px;border-radius:24px;margin-top:64px}
+    .mood-sec{margin-top:64px}
+    .mood-box{border-radius:24px;padding:28px 20px}
+    .mood__choice{padding:18px 20px;font-size:14.5px;border-radius:16px}
+    .mood__valueDesc{padding:20px;font-size:14px}
+    .mood__actions{flex-direction:column;align-items:stretch}
+    .mood__actions .cta{justify-content:center}
+    .mood-fab{right:16px;bottom:16px;height:44px;padding:0 16px;font-size:12.5px}
+    .join{padding:40px 28px;border-radius:24px;margin-top:48px}
     .article{padding:44px 16px 0}
     .a-cover{padding:0 16px;margin-top:32px}
     .a-cover img{border-radius:20px}
@@ -208,9 +261,21 @@
   <div id="main"></div>
 </div>
 
+<!-- 서퍼들의 voices (All 화면에서만 노출) -->
 <div id="voices"></div>
 
+<!-- CHECK YOUR MOOD & 채용 배너 (모든 카테고리 화면에서 일관되게 노출) -->
 <div class="wrap">
+  <section class="mood-sec" id="moodSection">
+    <div class="mood-head">
+      <p class="mood-eyebrow">CHECK YOUR MOOD</p>
+      <h3>당신의 일하는 방식은<br>힌스와 <span class="serif">얼마나 닮았을까요?</span></h3>
+      <p>8개의 질문에 답하며 힌스의 일하는 방식과 나의 모습을 가볍게 비교해보세요. 결과는 채용 전형에 반영되지 않습니다.</p>
+    </div>
+    <div class="mood-box" id="moodRoot"></div>
+    <p class="mood-disclaimer">※ 이 테스트는 힌스의 일하는 방식을 가볍게 알아보기 위한 콘텐츠입니다. 채용 전형 및 평가에는 일절 반영되지 않으며, 응답 내용은 서버에 저장되지 않습니다.</p>
+  </section>
+
   <section class="join">
     <div>
       <h2>다음 장면의 주인공을<br><em>기다리고 있어요.</em></h2>
@@ -220,6 +285,12 @@
   </section>
   <footer><span class="logo" role="img" aria-label="hince"></span><span>© 2026 VIVAWAVE</span></footer>
 </div>
+
+<!-- 우측 하단 플로팅 버튼 -->
+<a href="#moodSection" class="mood-fab" id="moodFab" aria-label="일하는 방식 테스트로 이동">
+  <span class="mood-fab__dot" aria-hidden="true"></span>
+  <span>CHECK YOUR MOOD</span>
+</a>
 
 <!-- 글 읽기 -->
 <div id="reader" role="dialog" aria-modal="true">
@@ -246,6 +317,9 @@
     brand:     { label: 'Brand',         color: '#D2A679' },
   };
   const CAREERS = 'https://vivawave.career.greetinghr.com/ko/company';
+  const APPLY_URL = 'https://vivawave.career.greetinghr.com/ko/apply';
+  const COREVALUE_URL = 'https://vivawave.career.greetinghr.com/ko/culture-corevalue';
+
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = d => (d || '').slice(0, 10).replaceAll('-', '.');
@@ -262,7 +336,7 @@
     return { ep, title: s || raw };
   }
 
-  let posts = [], filter = 'all';
+  let posts = [], filter = 'all', visibleRows = 3;
 
   /* ─── 카드 ─── */
   function card(p, i, wide) {
@@ -283,6 +357,29 @@
       else if (!wide[j]) wide[j] = true;
     }
     return list.map((p, i) => card(p, i, wide[i])).join('');
+  }
+
+  /* 화면 폭(PC 4열 / 모바일 2열)에 맞춰 정확히 N줄 분량의 아이템만 슬라이스 */
+  function sliceByRows(list, rows) {
+    const isMobile = window.innerWidth <= 1000;
+    const colsPerRow = isMobile ? 2 : 4;
+    const targetUnits = rows * colsPerRow;
+    let units = 0, count = 0;
+
+    for (let i = 0; i < list.length; i++) {
+      const isWide = (i % 7 === 0 || i % 7 === 4);
+      const span = isWide ? 2 : 1;
+      if (units + span > targetUnits && count > 0) break;
+      units += span;
+      count++;
+      if (units >= targetUnits) break;
+    }
+    return list.slice(0, count);
+  }
+
+  function showMoreRows() {
+    visibleRows += 3;
+    draw();
   }
 
   function feature(p) {
@@ -319,31 +416,283 @@
 
     if (filter === 'all') {
       const [first, ...rest] = posts;
-      const stories = rest.filter(p => p.category !== 'interview');
+      const allStories = rest.filter(p => p.category !== 'interview');
+      const visibleStories = sliceByRows(allStories, visibleRows);
+      const hasMore = visibleStories.length < allStories.length;
+
       $('main').innerHTML = (first ? feature(first) : '')
         + `<div class="sec"><h3>All <span class="serif">stories</span></h3><span>${posts.length}개의 이야기</span></div>`
-        + `<div class="grid">${gridHTML(stories)}</div>`;
+        + `<div class="grid">${gridHTML(visibleStories)}</div>`
+        + (hasMore ? `<div class="more-wrap"><button type="button" class="btn-more" onclick="showMoreRows()">더보기 <span>(${visibleStories.length} / ${allStories.length})</span></button></div>` : '');
       $('voices').innerHTML = voices(posts.filter(p => p.category === 'interview'));
     } else {
       const list = posts.filter(p => p.category === filter);
+      const visibleList = sliceByRows(list, visibleRows);
+      const hasMore = visibleList.length < list.length;
+
       $('main').innerHTML = `<div class="sec"><h3>${esc(label(filter))}</h3><span>${list.length}개의 이야기</span></div>`
-        + `<div class="grid">${list.length ? gridHTML(list) : '<p class="empty">아직 글이 없어요.</p>'}</div>`;
+        + `<div class="grid">${list.length ? gridHTML(visibleList) : '<p class="empty">아직 글이 없어요.</p>'}</div>`
+        + (hasMore ? `<div class="more-wrap"><button type="button" class="btn-more" onclick="showMoreRows()">더보기 <span>(${visibleList.length} / ${list.length})</span></button></div>` : '');
       $('voices').innerHTML = '';
     }
   }
 
   function setFilter(k) {
     filter = k;
+    visibleRows = 3; // 카테고리 변경 시 항상 3줄로 초기화
     track({ t: 'filter', cat: k });
     draw();
     const top = $('catsM').offsetParent ? $('catsM').offsetTop - 90 : $('main').offsetTop - 100;
     if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
   }
 
+  /* ─── CHECK YOUR MOOD 테스트 로직 ─── */
+  (function initMoodCheck() {
+    const MOOD_DATA = {
+      questions: [
+        {
+          text: "새 프로젝트에서 예상 못한 벽에 부딪혔을 때, 나는",
+          options: [
+            { label: "관련된 동료들을 모아 함께 머리를 맞댄다", valueId: "v1" },
+            { label: "결국 이걸 쓰는 고객 입장에서 다시 문제를 본다", valueId: "v4" },
+            { label: "당연하게 여겨온 방식부터 의심해본다", valueId: "v7" },
+          ],
+        },
+        {
+          text: "새로운 업무 툴이나 프로세스가 도입되면, 나는",
+          options: [
+            { label: "필요한 부분을 스스로 먼저 익히고 팀에 공유한다", valueId: "v2" },
+            { label: "익숙해질 때까지 세세한 사용법까지 파고든다", valueId: "v5" },
+            { label: "동료들에게 어려운 점은 없는지 솔직하게 묻고 맞춰간다", valueId: "v8" },
+          ],
+        },
+        {
+          text: "동시에 여러 일이 몰릴 때, 나는",
+          options: [
+            { label: "퀄리티가 떨어지지 않을 만큼만 추려서 완성도를 지킨다", valueId: "v3" },
+            { label: "가장 임팩트가 큰 한두 가지에 집중한다", valueId: "v6" },
+            { label: "동료와 업무를 나누고 서로의 상황을 맞춰 조율한다", valueId: "v1" },
+          ],
+        },
+        {
+          text: "새 아이디어를 검토할 때 가장 먼저 떠오르는 질문은",
+          options: [
+            { label: "고객이 정말 이걸 원할까?", valueId: "v4" },
+            { label: "이미 다들 하고 있는 방식은 아닐까?", valueId: "v7" },
+            { label: "이 분야에서 지금 배워야 할 게 뭘까?", valueId: "v2" },
+          ],
+        },
+        {
+          text: "결과물을 거의 다 완성했을 때, 나는",
+          options: [
+            { label: "마지막 한 끗을 더 다듬을 시간을 확보한다", valueId: "v5" },
+            { label: "동료에게 솔직한 피드백을 미리 구한다", valueId: "v8" },
+            { label: "더 높은 기준의 사례들과 비교해본다", valueId: "v3" },
+          ],
+        },
+        {
+          text: "회의에서 우선순위를 정할 때, 나는",
+          options: [
+            { label: "가장 큰 임팩트를 낼 한 가지에 집중하자고 말한다", valueId: "v6" },
+            { label: "우리 팀 전체의 목표에 맞는지부터 확인한다", valueId: "v1" },
+            { label: "고객에게 실제로 어떤 차이를 만드는지를 기준으로 삼는다", valueId: "v4" },
+          ],
+        },
+        {
+          text: "레퍼런스를 찾아볼 때, 나는",
+          options: [
+            { label: "그대로 따라 하기보다 다르게 비틀 지점을 찾는다", valueId: "v7" },
+            { label: "새로운 사례를 계속 찾아보며 배운다", valueId: "v2" },
+            { label: "사소해 보이는 디테일까지 유심히 살펴본다", valueId: "v5" },
+          ],
+        },
+        {
+          text: "동료의 결과물에 피드백을 줄 때, 나는",
+          options: [
+            { label: "돌려 말하지 않고 생각한 그대로 전달한다", valueId: "v8" },
+            { label: "더 나은 사례를 함께 보여주며 기준을 맞춘다", valueId: "v3" },
+            { label: "전체를 다 짚기보다 가장 중요한 한 가지에 집중해서 말한다", valueId: "v6" },
+          ],
+        },
+      ],
+      values: [
+        {
+          id: "v1",
+          no: "01",
+          nameKo: "혼자가 아닌 함께, 글로벌 브랜드",
+          nameEn: "Together, Towards a Global Brand",
+          desc: "우리는 코스메틱 분야에서 멋지고 위대한 일을 해내기 위해 함께 일하는 것을 가장 큰 가치로 여깁니다. '글로벌 브랜드'를 만드는 목표는 혼자 이루기 어렵습니다. 이는 우리가 함께 도전해야 할 과제이자, 비바웨이브의 확고한 신념입니다. 우리는 동료로부터 배우며, 그 과정에서 서로에게 영감을 주고 받습니다. 동료들로부터 존경받는 것은 최고의 가치라고 믿습니다. 이런 과정 속에서 개인이나 개별 팀의 목표보다는 우리 모두의 목표를 최우선으로 생각합니다.",
+        },
+        {
+          id: "v2",
+          no: "02",
+          nameKo: "주도적 학습과 성장",
+          nameEn: "Proactive Learning and Growth",
+          desc: "우리는 업무에 대한 지식 및 회사에서 필요한 정보들에 대해 주도적으로 학습하며 성장을 추구합니다. 안주하고 정체하는 것이 아니라 지속적으로 성장하는 과정에서 우리는 성취감을 느낍니다. 나아가, 이러한 모습은 동료들에게 큰 영감을 줍니다.",
+        },
+        {
+          id: "v3",
+          no: "03",
+          nameKo: "높은 기준의 전문가 정신",
+          nameEn: "Professionalism with High Standard",
+          desc: "우리는 탁월한 프로페셔널리즘을 추구합니다. 업무의 마무리에 만족하는 것이 아니라 업무 퀄리티와 의사결정 능력 그리고 더 높은 성과에 대한 기준을 추구합니다. 국내 및 글로벌 시장에서 여러 사례들을 지속적으로 탐구하며 점점 더 높은 수준의 프로페셔널리즘을 지향합니다.",
+        },
+        {
+          id: "v4",
+          no: "04",
+          nameKo: "고객 중심 브랜드",
+          nameEn: "Customer-Centric Brand",
+          desc: "우리는 고객들로부터 사랑받는 브랜드 그리고 제품을 만들기 위해 노력합니다. 우리만이 좋아할 만한 결과물을 만들 수 있는 '생산자의 함정'에 빠지지 않기 위해 반복해서 되짚어봅니다. 우리의 브랜드와 제품은 고객들이 아름다움과 내러티브를 쌓아가는 것을 함께하며 도움을 주기 위하여 존재합니다.",
+        },
+        {
+          id: "v5",
+          no: "05",
+          nameKo: "10%의 디테일과 집요함",
+          nameEn: "The Last 10% Detail & Tenacity",
+          desc: "우리는 마지막 10% 디테일에 집중합니다. 대부분의 결과물들은 마지막 10% 디테일에서 완성도의 차이가 발생한다고 믿습니다. 프로젝트의 성공 확률을 높이기 위해 디테일을 집요하게 챙깁니다. 그 지점에서 '힌스다움'은 탄생합니다.",
+        },
+        {
+          id: "v6",
+          no: "06",
+          nameKo: "임팩트 중심의 사고",
+          nameEn: "Impact-Centric Thinking",
+          desc: "우리는 가장 중요한 목표를 설정하고 임팩트를 만드는 것에 집중합니다. 5가지, 10가지 일을 완주하는 것에 집중하는 것이 아니라 임팩트를 주는 업무를 추려내어 그것에 집중합니다. '임팩트를 위한 가장 중요한 것에 집중하는 것'은 중요한 역량입니다. 업무별 중요도를 고민하여 우선순위를 추리며, 핵심적인 주제에 몰입하여 신중하게 의사결정합니다.",
+        },
+        {
+          id: "v7",
+          no: "07",
+          nameKo: "한 끗 다르게 생각하기",
+          nameEn: "Thinking Differently",
+          desc: "우리에게 '당연한 것'은 없습니다. '보통 그래왔다'는 것은 우리가 늘 경계하는 지점입니다. 창의적인 시선으로 항상 다르게 생각하여 '힌스다움'을 전달하기 위해 노력합니다. 바로 그 한 끗 차이가 시장에서 빛이 나고 우리의 고객들은 그 빛을 알아봅니다.",
+        },
+        {
+          id: "v8",
+          no: "08",
+          nameKo: "신뢰와 투명한 소통",
+          nameEn: "Trust and Transparent Communication",
+          desc: "리더 그리고 팀원 간의 신뢰를 가장 중요한 기반으로 삼으며, 동료 간에는 투명하고 명확하며 직접적인 피드백을 지향합니다. 모든 소통은 상호 존중을 바탕으로 이루어지며, 공격적인 표현이나 방어적인 태도는 지양합니다. 우리는 항상 피드백의 본질인 '내용'에 집중하여, 문제 해결과 결과물의 완성도에 초점을 맞춥니다. 신뢰와 투명한 소통은 우리가 함께 성장하고 더 나은 결과물을 만들어 나가는 준비물이라는 것을 믿습니다.",
+        },
+      ],
+    };
+
+    const root = $('moodRoot');
+    if (!root) return;
+
+    const valuesById = {};
+    MOOD_DATA.values.forEach(v => { valuesById[v.id] = v; });
+
+    const state = { step: -1, answers: [], scores: {}, topId: null };
+    function resetScores() {
+      state.scores = {};
+      MOOD_DATA.values.forEach(v => { state.scores[v.id] = 0; });
+      state.topId = null;
+    }
+    resetScores();
+
+    function computeTopValue() {
+      let bestScore = -1;
+      MOOD_DATA.values.forEach(v => {
+        const s = state.scores[v.id] || 0;
+        if (s > bestScore) bestScore = s;
+      });
+      const tied = MOOD_DATA.values.filter(v => (state.scores[v.id] || 0) === bestScore);
+      return tied[Math.floor(Math.random() * tied.length)].id;
+    }
+
+    function renderMood() {
+      if (state.step === -1) {
+        root.innerHTML = `
+          <div class="mood__intro">
+            <p>약 1분이면 충분합니다.<br>결과는 채용 전형과 무관하니 편하게 답해보세요.</p>
+            <button type="button" class="cta" id="moodStart" style="height:48px;padding:0 28px;font-size:15px">테스트 시작하기</button>
+          </div>`;
+        $('moodStart').addEventListener('click', () => {
+          state.step = 0;
+          state.answers = [];
+          resetScores();
+          renderMood();
+        });
+      } else if (state.step < MOOD_DATA.questions.length) {
+        const q = MOOD_DATA.questions[state.step];
+        root.innerHTML = `
+          <div class="mood__progress">${state.step + 1} / ${MOOD_DATA.questions.length}</div>
+          <p class="mood__q">${esc(q.text)}</p>
+          <div class="mood__choices">
+            ${q.options.map((opt, i) => `<button type="button" class="mood__choice" data-i="${i}">${esc(opt.label)}</button>`).join('')}
+          </div>`;
+        root.querySelectorAll('.mood__choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const opt = q.options[Number(btn.dataset.i)];
+            state.answers.push(opt.valueId);
+            state.scores[opt.valueId] += 1;
+            state.step += 1;
+            renderMood();
+          });
+        });
+      } else {
+        if (!state.topId) state.topId = computeTopValue();
+        renderMoodResult(state.topId);
+      }
+    }
+
+    function renderMoodResult(activeId) {
+      const topId = state.topId;
+      const currentId = activeId || topId;
+      const current = valuesById[currentId];
+
+      root.innerHTML = `
+        <div class="mood__result">
+          <span class="type-tag">당신과 가장 잘 맞는 코어밸류</span>
+          <h4>${esc(current.nameKo)}</h4>
+          <p class="mood__valueEn">${esc(current.nameEn)}</p>
+          <div class="mood__valueDesc">${esc(current.desc)}</div>
+          <div class="mood__actions">
+            <a data-ap="mood-apply" class="cta" href="${APPLY_URL}" target="_blank" rel="noopener">나와 닮은 힌스 공고 보러가기 →</a>
+            <a data-ap="mood-corevalue" class="cta cta--ghost" href="${COREVALUE_URL}" target="_blank" rel="noopener">힌스 코어밸류 더 알아보기 →</a>
+            <button type="button" class="cta cta--ghost" id="moodRestart">다시 하기</button>
+          </div>
+          <div class="mood__explore">
+            <p class="mood__exploreLabel">다른 코어밸류도 살펴보세요</p>
+            <div class="mood__valueSwitch">
+              ${MOOD_DATA.values.map(v => {
+                const cls = 'mood__valueChip' + (v.id === currentId ? ' is-active' : '') + (v.id === topId ? ' is-match' : '');
+                return `<button type="button" class="${cls}" data-id="${v.id}">${esc(v.no)}. ${esc(v.nameKo)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>`;
+
+      try {
+        localStorage.setItem('hince_mood_check_v2', JSON.stringify({ valueId: topId, answers: state.answers, ts: Date.now() }));
+      } catch {}
+
+      $('moodRestart').addEventListener('click', () => {
+        state.step = -1;
+        renderMood();
+      });
+      root.querySelectorAll('.mood__valueChip').forEach(btn => {
+        btn.addEventListener('click', () => renderMoodResult(btn.dataset.id));
+      });
+    }
+
+    renderMood();
+
+    /* 테스트 섹션에 도달하면 우측 하단 플로팅 버튼 숨김 */
+    const fab = $('moodFab');
+    const sec = $('moodSection');
+    if (fab && sec && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          fab.classList.toggle('is-hidden', entry.isIntersecting);
+        });
+      }, { threshold: 0.15 });
+      io.observe(sec);
+    }
+  })();
+
   /* ─── 글 읽기 ─── */
   function openPost(p) {
     const { ep, title } = clean(p.title);
-    // 본문 첫 사진이 대표 사진이면 위에 크게 띄우고 본문에서는 뺌
     const html = (p.cover ? p.html.replace(/<img[^>]*>/, t => t.includes(`src="${p.cover}"`) ? '' : t) : p.html);
     $('article').innerHTML = `
       <div class="article">
@@ -377,7 +726,6 @@
     document.title = 'hince — people & culture';
   }
 
-  /* 직접 링크로 들어와도 사이트를 떠나지 않도록 history.back() 대신 해시만 지움 */
   function closeArticle() {
     history.pushState(null, '', location.pathname + location.search);
     closePost();
@@ -393,7 +741,6 @@
     const el = e.target;
     const depth = el.scrollTop / Math.max(el.scrollHeight - el.clientHeight, 1);
     $('progress').style.width = `${depth * 100}%`;
-    // 본문 끝(채용 안내)까지 내려오면 완독. '다른 stories'가 아래에 있어 전체의 80% 지점이면 충분
     if (reading && !reading.done && depth > .8) { reading.done = true; track({ t: 'done', id: reading.id }); }
   });
 
@@ -407,7 +754,6 @@
     if (!reading.paused) track({ t: 'read', id: reading.id, sec: (Date.now() - reading.t0) / 1000 });
     reading = null;
   }
-  // 탭을 숨기면 그때까지 읽은 시간을 보내고, 돌아오면 다시 잼 (조회수는 그대로)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && reading) { const r = reading; endRead(); reading = { ...r, paused: true }; }
     else if (!document.hidden && reading?.paused) reading = { ...reading, t0: Date.now(), paused: false };
