@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>hince blog — 관리</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #FBF9F8; --surface: #fff; --tint: #F3E2DE; --tint2: #EBD3CE; --ink: #1D1716; --ink-2: #5E504B; --ink-3: #9A8A84; --brand: #A36B66; --line: #EDE6E3; --ok: #3E7B55; --err: #B4483C; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; letter-spacing: -0.02em; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 96px; }
+    .top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo { width: 64px; height: 20px; background: var(--brand); -webkit-mask: url(logo.png) left center/contain no-repeat; mask: url(logo.png) left center/contain no-repeat; }
+    .top h1 { font-size: 15px; font-weight: 600; color: var(--ink-3); }
+    .top .view { margin-left: auto; font-size: 14px; color: var(--ink-2); text-decoration: none; }
+    .tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+    .tabs button { height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font-size: 14px; font-weight: 600; color: var(--ink-3); cursor: pointer; }
+    .tabs button.on { background: var(--ink); color: #fff; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-top: 16px; }
+    .box h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .hint { font-size: 13px; color: var(--ink-3); margin-bottom: 16px; line-height: 1.6; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, select { height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); outline: none; }
+    input:focus, select:focus { border-color: var(--brand); }
+    input[type=url], input[type=password] { flex: 1; min-width: 220px; }
+    .btn { height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: var(--brand); }
+    .btn:disabled { opacity: .5; cursor: wait; }
+    .msg { margin-top: 14px; font-size: 14px; }
+    .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
+    .msg a { color: inherit; }
+    [hidden] { display: none !important; }
+
+    /* 글 관리 */
+    .post { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+    .post:first-child { border-top: 0; }
+    .post img, .post .ph { width: 56px; height: 70px; object-fit: cover; border-radius: 8px; background: var(--tint); display: block; }
+    .post .t { font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .post .t a { color: inherit; text-decoration: none; }
+    .post .t a:hover { color: var(--brand); }
+    .post .d { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+    .post .acts { display: flex; gap: 6px; align-items: center; }
+    .post select { height: 34px; font-size: 13px; padding: 0 8px; }
+    .thumb { position: relative; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 8px; overflow: hidden; }
+    .thumb span { position: absolute; inset: auto 0 0; font-size: 11px; color: #fff; background: #0008; padding: 2px 0; text-align: center; opacity: 0; transition: opacity .2s; }
+    .thumb:hover span { opacity: 1; }
+    .pick { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 6px; }
+    .pick img { width: 72px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 8px; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; }
+    .pick img:hover { outline-color: var(--line); }
+    .pick img.on { outline-color: var(--brand); }
+    .del { height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink-3); cursor: pointer; font-size: 13px; }
+    .linkbtn { border: 0; background: none; padding: 0; font-size: 12px; color: var(--brand); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .del:hover { color: var(--err); border-color: var(--err); }
+    .edit { grid-column: 1 / -1; display: grid; gap: 10px; padding: 6px 0 10px; }
+    .edit input { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600; }
+    .edit .body { max-height: 60vh; overflow-y: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; line-height: 1.8; outline: none; }
+    .edit .body:focus, .edit input:focus { border-color: var(--brand); }
+    .edit .body p { margin: 0 0 .8em; }
+    .post .edit .body img { width: auto; height: auto; max-width: 160px; display: inline-block; margin: 4px; border-radius: 6px; }
+    .edit .row { display: flex; gap: 8px; align-items: center; }
+    .edit .row .hint { margin-right: auto; }
+
+    /* 통계 */
+    .bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .bar-top h2 { font-size: 28px; font-weight: 750; letter-spacing: -.04em; }
+    .bar-top h2 small { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--ink-3); letter-spacing: -.01em; }
+    .seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--tint); }
+    .seg button { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0001; }
+    .insights { margin-top: 16px; padding: 22px 24px; border-radius: 20px; background: var(--ink); color: #fff; }
+    .insights b { display: block; font-size: 12px; font-weight: 700; color: #E2B5AE; letter-spacing: .06em; margin-bottom: 10px; }
+    .insights li { list-style: none; font-size: 15px; line-height: 1.6; padding-left: 18px; position: relative; color: #ffffffd9; }
+    .insights li + li { margin-top: 6px; }
+    .insights li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #E2B5AE; }
+    .insights em { font-style: normal; color: #fff; font-weight: 650; }
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .kpi .l { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+    .kpi .v { margin-top: 10px; font-size: 28px; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .kpi .v small { font-size: 15px; font-weight: 600; margin-left: 1px; }
+    .kpi.hi { background: var(--tint); border-color: var(--tint); }
+    .kpi.hi .v { color: var(--brand); }
+    .delta { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .delta.up { color: var(--ok); } .delta.down { color: var(--err); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .chart { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 180px; margin-top: 20px; }
+    .chart .c { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; cursor: default; }
+    .chart .c i { display: block; border-radius: 4px 4px 0 0; background: var(--tint2); min-height: 2px; transition: background .15s; }
+    .chart .c i.ap { background: var(--brand); border-radius: 0; min-height: 0; }
+    .chart .c:hover i { background: var(--brand); }
+    .chart .c:hover i.ap { background: var(--ink); }
+    .chart .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 9px; border-radius: 8px; line-height: 1.5; pointer-events: none; opacity: 0; z-index: 2; }
+    .chart .c:hover .tip { opacity: 1; }
+    .axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--ink-3); }
+    .legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-3); }
+    .legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; background: var(--tint2); }
+    .legend span.ap::before { background: var(--brand); }
+    .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .bars { margin-top: 16px; display: grid; gap: 12px; }
+    .bars .r { display: grid; grid-template-columns: 112px 1fr 76px; gap: 10px; align-items: center; font-size: 14px; }
+    .bars .r .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 13px; }
+    .bars .r .n b { color: var(--ink); font-weight: 650; }
+    .track { height: 10px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+    .track i { display: block; height: 100%; border-radius: 99px; background: var(--brand); }
+    .stack { display: flex; height: 14px; border-radius: 99px; overflow: hidden; margin-top: 18px; background: var(--bg); }
+    .stack i { display: block; height: 100%; }
+    .keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+    .keys span { display: inline-flex; align-items: center; gap: 6px; }
+    .keys span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+    .keys b { color: var(--ink); font-weight: 650; }
+    .funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+    .funnel > div { position: relative; padding: 14px; border-radius: 14px; background: var(--bg); }
+    .funnel > div:last-child { background: var(--tint); }
+    .funnel .l { font-size: 12px; color: var(--ink-3); }
+    .funnel .v { margin-top: 6px; font-size: 22px; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .funnel .p { font-size: 12px; color: var(--brand); font-weight: 600; margin-top: 2px; }
+    .hours { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-top: 18px; }
+    .hours i { flex: 1; border-radius: 3px 3px 0 0; background: var(--tint2); min-height: 2px; }
+    .hours i.top { background: var(--brand); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th { font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
+    th:first-child, th:nth-child(2) { text-align: left; }
+    th.on { color: var(--ink); }
+    td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.title { text-align: left; white-space: normal; }
+    td.title a { color: inherit; text-decoration: none; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    td.title a:hover { color: var(--brand); }
+    td.title span { font-size: 12px; color: var(--ink-3); }
+    td.rank { text-align: left; color: var(--ink-3); width: 28px; }
+    td img { width: 36px; height: 44px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 10px; float: left; }
+    td .mini { display: inline-block; width: 48px; height: 6px; border-radius: 9px; background: var(--bg); vertical-align: middle; margin-left: 8px; overflow: hidden; }
+    td .mini i { display: block; height: 100%; background: var(--brand); }
+    .empty { padding: 32px 0; text-align: center; color: var(--ink-3); font-size: 14px; }
+    .note { margin-top: 12px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) {
+      .kpis { grid-template-columns: 1fr 1fr; } .grid2, .grid3 { grid-template-columns: 1fr; } .funnel { grid-template-columns: 1fr 1fr; }
+      .post { grid-template-columns: 48px 1fr; } .post .acts { grid-column: 1 / -1; }
+      .hide-m { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo"></span><h1>블로그 관리</h1>
+    <nav class="tabs" id="tabs" hidden>
+      <button class="on" data-tab="stats">통계</button>
+      <button data-tab="posts">글 관리</button>
+    </nav>
+    <a class="view" href="/" target="_blank">블로그 보기 ↗</a>
+  </div>
+
+  <form class="box" id="login" style="max-width:520px;margin:48px auto 0">
+    <h2>로그인</h2>
+    <p class="hint">관리자 비밀번호를 입력하세요.</p>
+    <div class="row">
+      <input type="password" id="pw" placeholder="비밀번호" autocomplete="current-password" required />
+      <button class="btn">들어가기</button>
+    </div>
+    <p class="msg err" id="loginMsg"></p>
+  </form>
+
+  <!-- 통계 -->
+  <section id="stats" hidden>
+    <div class="bar-top">
+      <h2 id="stTitle">최근 30일<small id="stSub"></small></h2>
+      <div class="seg" id="range">
+        <button data-r="7">7일</button><button data-r="30" class="on">30일</button><button data-r="90">90일</button><button data-r="all">전체</button>
+      </div>
+    </div>
+    <div id="stBody"><p class="empty">불러오는 중…</p></div>
+  </section>
+
+  <!-- 글 관리 -->
+  <section id="posts" hidden>
+    <form class="box" id="importForm">
+      <h2>링크드인 게시물 가져오기</h2>
+      <p class="hint">링크드인 회사 페이지 게시물의 <b>⋯ → 게시물 링크 복사</b>로 복사한 주소를 붙여넣으세요.<br>본문과 사진을 가져와 바로 블로그에 게시됩니다. 첫 줄이 제목이 되고, 해시태그 줄은 빠집니다.</p>
+      <div class="row">
+        <input type="url" id="url" placeholder="https://www.linkedin.com/posts/vivawave_..." required />
+        <select id="cat">
+          <option value="">카테고리 자동</option>
+          <option value="interview">Interview</option>
+          <option value="lunch">Lunch &amp; Learn</option>
+          <option value="town">Town Hall</option>
+          <option value="life">Life</option>
+          <option value="brand">Brand</option>
+        </select>
+        <button class="btn" id="importBtn">가져오기</button>
+      </div>
+      <p class="msg" id="importMsg"></p>
+    </form>
+
+    <div class="box">
+      <h2>게시된 글 <span id="count" style="color:var(--ink-3);font-weight:500"></span></h2>
+      <p class="hint">카테고리를 바꾸거나 사진을 눌러 대표 사진을 고르면 바로 저장됩니다. 블로그에는 30초 안에 반영돼요.</p>
+      <div id="list"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const CATS = { interview: 'Interview', lunch: 'Lunch & Learn', town: 'Town Hall', life: 'Life', brand: 'Brand' };
+  const CAT_COLOR = { lunch: '#E39A7B', town: '#8FA6C9', interview: '#B79BC9', life: '#9FBF9A', brand: '#D2A679' };
+  const REF = { linkedin: '링크드인', careers: '채용 페이지', direct: '직접 방문', search: '검색', sns: 'SNS', messenger: '메신저·메일', other: '기타' };
+  const DEV = { pc: ['PC', '#A36B66'], mobile: ['모바일', '#E2B5AE'], tablet: ['태블릿', '#D9C7C2'] };
+  const AP = { nav: '메인 상단 버튼', reader: '글 화면 상단 버튼', article: '글 끝 채용 안내', join: '메인 하단 안내', etc: '기타' };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = n => Math.round(n).toLocaleString('ko-KR');
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const dur = s => !s ? '–' : s < 60 ? `${Math.round(s)}초` : `${Math.floor(s / 60)}분 ${Math.round(s % 60)}초`;
+  const clean = t => t.replace(/[\[\]]/g, '').replace(/^(Special\s+)?Lunch\s*&\s*Learn\s*(#\d+)?\s*:\s*/i, '').replace(/[\p{Extended_Pictographic}️‍]+/gu, '').trim() || t;
+  const unq = t => clean(t).replace(/^["“”‘’']+|["“”‘’']+$/g, '');
+  let pw = '', posts = [], range = '30', sortKey = 'v', last = null;
+  try { pw = sessionStorage.getItem('hb_pw') || ''; } catch {}
+
+  async function api(method, body, query = '') {
+    const res = await fetch('/api/admin' + query, {
+      method,
+      headers: { 'content-type': 'application/json', 'x-admin-password': pw },
+      body: body && JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { status: res.status });
+    return data;
+  }
+
+  /* ─── 탭 ─── */
+  function tab(name) {
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    $('stats').hidden = name !== 'stats';
+    $('posts').hidden = name !== 'posts';
+    try { sessionStorage.setItem('hb_tab', name); } catch {}
+  }
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); };
+
+  /* ─── 통계 ─── */
+  $('range').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    range = b.dataset.r;
+    document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b));
+    loadStats();
+  };
+
+  function sum(days, extra) {
+    const s = {};
+    for (const o of [...days, ...(extra ? [extra] : [])]) for (const [k, v] of Object.entries(o)) if (k !== 'd') s[k] = (s[k] || 0) + v;
+    return s;
+  }
+  const pick = (s, prefix) => Object.entries(s).filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k.slice(prefix.length), v]).sort((a, b) => b[1] - a[1]);
+
+  function delta(cur, prev, unit = '%') {
+    if (prev == null || last.range === 'all') return '';
+    if (!prev) return cur ? '<div class="delta up">새로 생김</div>' : '<div class="delta">이전 기간 기록 없음</div>';
+    const d = unit === 'p' ? Math.round(cur - prev) : Math.round((cur - prev) / prev * 100);
+    const u = unit === 'p' ? '%p' : '%';
+    return `<div class="delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : '–'} ${Math.abs(d)}${u} <span style="color:var(--ink-3);font-weight:500">지난 기간 대비</span></div>`;
+  }
+
+  async function loadStats() {
+    $('stTitle').firstChild.textContent = range === 'all' ? '전체 기간' : `최근 ${range}일`;
+    $('stBody').innerHTML = '<p class="empty">불러오는 중…</p>';
+    try {
+      last = { ...(await api('GET', null, `?stats=${range}`)), range };
+      drawStats();
+    } catch (e) {
+      $('stBody').innerHTML = `<div class="box"><p class="empty">통계를 불러오지 못했어요. ${esc(e.message)}</p></div>`;
+    }
+  }
+
+  function drawStats() {
+    const { days, prev, uniq, uniqPrev, legacy } = last;
+    const s = sum(days), sp = sum(prev), all = sum(days, legacy);  // all = 구 블로그 누적 포함(전체 기간일 때만)
+    // 구 블로그에서 옮겨 온 날(old)은 방문 수·끝까지 읽음 기록이 없어서 비율 계산에서 뺌
+    const sNew = sum(days.filter(d => !d.old)), spNew = sum(prev.filter(d => !d.old));
+    $('stSub').textContent = `${days[0].d.replaceAll('-', '.')} – ${days.at(-1).d.replaceAll('-', '.')}${legacy && Object.keys(legacy).length ? ' · 이전 블로그 기록 포함' : ''}`;
+
+    // 글별
+    const rows = posts.map(p => {
+      const v = all[`v:${p.id}`] || 0, vNew = sNew[`v:${p.id}`] || 0;
+      return { p, v, sec: v ? (all[`sec:${p.id}`] || 0) / v : 0, done: vNew ? pct(s[`done:${p.id}`] || 0, vNew) : null, ap: all[`apid:${p.id}`] || 0 };
+    });
+    const totalSec = rows.reduce((a, r) => a + r.sec * r.v, 0), totalV = rows.reduce((a, r) => a + r.v, 0);
+    const avgSec = totalV ? totalSec / totalV : 0;
+    const prevV = Object.entries(sp).filter(([k]) => k.startsWith('v:')).reduce((a, [, v]) => a + v, 0);
+    const prevSec = Object.entries(sp).filter(([k]) => k.startsWith('sec:')).reduce((a, [, v]) => a + v, 0);
+    const doneN = Object.entries(s).filter(([k]) => k.startsWith('done:')).reduce((a, [, v]) => a + v, 0);
+    const doneP = Object.entries(sp).filter(([k]) => k.startsWith('done:')).reduce((a, [, v]) => a + v, 0);
+    const doneRate = pct(doneN, sNew.view || 0), doneRateP = pct(doneP, spNew.view || 0);
+    const visit = all.visit || 0, apply = all.apply || 0, view = all.view || 0;
+    const conv = sNew.visit ? (sNew.apply || 0) / sNew.visit * 100 : 0, convP = spNew.visit ? (spNew.apply || 0) / spNew.visit * 100 : 0;
+
+    if (!view && !visit && !apply) {
+      $('stBody').innerHTML = `<div class="box"><p class="empty">이 기간에는 아직 기록이 없어요.<br>블로그를 배포하면 방문할 때마다 여기에 쌓여요.</p></div>`;
+      return;
+    }
+
+    // 카테고리별
+    const byCat = {};
+    for (const r of rows) { const c = byCat[r.p.category] ||= { v: 0, sec: 0, ap: 0 }; c.v += r.v; c.sec += r.sec * r.v; c.ap += r.ap; }
+    const refs = pick(all, 'ref:'), devs = pick(all, 'dev:'), aps = pick(all, 'ap:'), hours = Array.from({ length: 24 }, (_, h) => all[`h:${h}`] || 0);
+    const refTotal = refs.reduce((a, [, v]) => a + v, 0), devTotal = devs.reduce((a, [, v]) => a + v, 0), apTotal = aps.reduce((a, [, v]) => a + v, 0);
+
+    // 인사이트 문장
+    const ranked = [...rows].sort((a, b) => b.v - a.v);
+    const tips = [];
+    if (ranked[0]?.v) tips.push(`가장 많이 읽힌 글은 <em>‘${esc(unq(ranked[0].p.title))}’</em>예요 (${num(ranked[0].v)}회).`);
+    if (refs[0]) tips.push(`방문의 <em>${pct(refs[0][1], refTotal)}%</em>가 <em>${REF[refs[0][0]] || refs[0][0]}</em>에서 들어왔어요.`);
+    const deep = rows.filter(r => r.done != null && (sNew[`v:${r.p.id}`] || 0) >= 5).sort((a, b) => b.done - a.done)[0];
+    if (deep) tips.push(`끝까지 읽은 비율이 가장 높은 글은 <em>‘${esc(unq(deep.p.title))}’</em> (${deep.done}%).`);
+    if (aps[0] && apTotal >= 3) tips.push(`채용 클릭의 <em>${pct(aps[0][1], apTotal)}%</em>는 <em>${AP[aps[0][0]] || aps[0][0]}</em>에서 나왔어요.`);
+    const peak = hours.indexOf(Math.max(...hours));
+    if (hours[peak]) tips.push(`<em>${peak < 12 ? '오전' : '오후'} ${peak % 12 || 12}시</em>쯤 가장 많이 들어와요.`);
+    if (devTotal) tips.push(`모바일로 보는 사람이 <em>${pct(all['dev:mobile'] || 0, devTotal)}%</em>예요.`);
+
+    // 일별 차트
+    const maxDay = Math.max(...days.map(d => d.view || 0), 1);
+    const step = Math.ceil(days.length / 6);
+    const chart = days.map(d => `<div class="c">
+        <div class="tip">${d.d.slice(5).replace('-', '/')}<br>조회 ${num(d.view || 0)} · 방문 ${num(d.visit || 0)}${d.apply ? ` · 채용 클릭 ${d.apply}` : ''}</div>
+        <i style="height:${(d.view || 0) / maxDay * 100}%"></i>${d.apply ? `<i class="ap" style="height:${Math.min(d.apply / maxDay * 100, 100)}%"></i>` : ''}
+      </div>`).join('');
+    const ticks = days.filter((_, i) => i % step === 0 || i === days.length - 1).map(d => `<span>${d.d.slice(5).replace('-', '/')}</span>`).join('');
+
+    const bars = (list, labels, total) => list.length ? list.map(([k, v]) => `<div class="r"><span>${esc(labels[k] || k)}</span><div class="track"><i style="width:${pct(v, list[0][1])}%"></i></div><span class="n"><b>${pct(v, total)}%</b> · ${num(v)}</span></div>`).join('') : '<p class="empty">아직 기록 없음</p>';
+    const ret = all.visit ? all.visit - (all.new || 0) : 0;
+
+    const sorted = [...rows].filter(r => r.v || r.ap).sort((a, b) => sortKey === 'title' ? 0 : (b[sortKey] ?? -1) - (a[sortKey] ?? -1));
+    const maxV = Math.max(...rows.map(r => r.v), 1);
+
+    $('stBody').innerHTML = `
+      ${tips.length ? `<div class="insights"><b>이번 기간 한눈에</b><ul>${tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
+
+      <div class="kpis">
+        <div class="kpi"><div class="l">방문자</div><div class="v">${num(uniq)}<small>명</small></div>${delta(uniq, uniqPrev)}</div>
+        <div class="kpi"><div class="l">방문 수</div><div class="v">${num(visit)}<small>회</small></div>${delta(visit, sp.visit || 0)}</div>
+        <div class="kpi"><div class="l">글 조회수</div><div class="v">${num(view)}<small>회</small></div>${delta(view, sp.view || 0)}</div>
+        <div class="kpi"><div class="l">평균 읽은 시간</div><div class="v" style="font-size:24px">${dur(avgSec)}</div>${delta(avgSec, prevV ? prevSec / prevV : 0)}</div>
+        <div class="kpi"><div class="l">끝까지 읽은 비율</div><div class="v">${doneRate}<small>%</small></div>${delta(doneRate, doneRateP, 'p')}</div>
+        <div class="kpi hi"><div class="l">채용 링크 클릭</div><div class="v">${num(apply)}<small>회</small></div>${delta(apply, sp.apply || 0)}</div>
+      </div>
+
+      <div class="box">
+        <div class="hd"><h2>날짜별 조회수</h2><div class="legend"><span>글 조회</span><span class="ap">채용 클릭</span></div></div>
+        <div class="chart">${chart}</div>
+        <div class="axis">${ticks}</div>
+      </div>
+
+      <div class="box">
+        <div class="hd"><h2>방문에서 지원까지</h2><span class="hint" style="margin:0">방문한 사람이 얼마나 채용 공고까지 이어졌는지</span></div>
+        <div class="funnel">
+          <div><div class="l">방문</div><div class="v">${num(sNew.visit || 0)}</div></div>
+          <div><div class="l">글 조회</div><div class="v">${num(sNew.view || 0)}</div><div class="p">방문당 ${sNew.visit ? (sNew.view / sNew.visit).toFixed(1) : 0}개 읽음</div></div>
+          <div><div class="l">끝까지 읽음</div><div class="v">${num(doneN)}</div><div class="p">조회의 ${doneRate}%</div></div>
+          <div><div class="l">채용 링크 클릭</div><div class="v">${num(sNew.apply || 0)}</div><div class="p">방문의 ${conv.toFixed(1)}%${last.range !== 'all' && convP ? ` (지난 기간 ${convP.toFixed(1)}%)` : ''}</div></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="box"><h2>어디서 들어왔나</h2><div class="bars">${bars(refs, REF, refTotal)}</div></div>
+        <div class="box"><h2>카테고리별 반응</h2><div class="bars">${bars(Object.entries(byCat).map(([k, c]) => [k, c.v]).sort((a, b) => b[1] - a[1]), CATS, totalV)}</div>
+          <p class="note">${Object.entries(byCat).filter(([, c]) => c.v).map(([k, c]) => `${CATS[k]} 평균 ${dur(c.sec / c.v)}`).join(' · ')}</p></div>
+      </div>
+
+      <div class="grid3">
+        <div class="box"><h2>기기</h2>
+          <div class="stack">${devs.map(([k, v]) => `<i style="width:${pct(v, devTotal)}%;background:${DEV[k]?.[1] || '#ccc'}"></i>`).join('')}</div>
+          <div class="keys">${devs.map(([k, v]) => `<span style="--c:${DEV[k]?.[1] || '#ccc'}">${DEV[k]?.[0] || k} <b>${pct(v, devTotal)}%</b></span>`).join('') || '<span>기록 없음</span>'}</div>
+          <div class="stack" style="margin-top:28px">${visit ? `<i style="width:${pct(all.new || 0, visit)}%;background:#A36B66"></i><i style="width:${pct(ret, visit)}%;background:#E2B5AE"></i>` : ''}</div>
+          <div class="keys"><span style="--c:#A36B66">처음 온 사람 <b>${pct(all.new || 0, visit)}%</b></span><span style="--c:#E2B5AE">다시 온 사람 <b>${pct(ret, visit)}%</b></span></div>
+        </div>
+        <div class="box"><h2>들어오는 시간대</h2>
+          <div class="hours">${hours.map((v, h) => `<i class="${h === peak && v ? 'top' : ''}" style="height:${v / Math.max(...hours, 1) * 100}%" title="${h}시 · ${v}회"></i>`).join('')}</div>
+          <div class="axis"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div>
+        </div>
+        <div class="box"><h2>채용 클릭 위치</h2><div class="bars">${bars(aps, AP, apTotal)}</div></div>
+      </div>
+
+      <div class="box">
+        <div class="hd"><h2>글별 성과</h2><span class="hint" style="margin:0">제목 줄을 누르면 정렬이 바뀌어요</span></div>
+        ${sorted.length ? `<table>
+          <thead><tr><th>#</th><th>글</th>
+            <th data-k="v" class="${sortKey === 'v' ? 'on' : ''}">조회수</th>
+            <th data-k="sec" class="${sortKey === 'sec' ? 'on' : ''}">평균 읽은 시간</th>
+            <th data-k="done" class="hide-m ${sortKey === 'done' ? 'on' : ''}">끝까지 읽음</th>
+            <th data-k="ap" class="${sortKey === 'ap' ? 'on' : ''}">채용 클릭</th></tr></thead>
+          <tbody>${sorted.map((r, i) => `<tr>
+            <td class="rank">${i + 1}</td>
+            <td class="title">${r.p.cover ? `<img src="${esc(r.p.cover)}" alt="" loading="lazy">` : ''}<a href="/#${esc(r.p.id)}" target="_blank">${esc(clean(r.p.title))}</a><span>${CATS[r.p.category] || ''} · ${esc(r.p.date)}</span></td>
+            <td><b>${num(r.v)}</b><span class="mini hide-m"><i style="width:${r.v / maxV * 100}%"></i></span></td>
+            <td>${dur(r.sec)}</td>
+            <td class="hide-m">${r.done == null ? '–' : r.done + '%'}</td>
+            <td>${r.ap || '–'}</td></tr>`).join('')}</tbody>
+        </table>` : '<p class="empty">아직 읽힌 글이 없어요.</p>'}
+        ${legacy && Object.keys(legacy).length ? '<p class="note">전체 기간에는 이전 블로그(hince-blog.pages.dev)에서 쌓인 조회수·읽은 시간·채용 클릭이 합쳐져 있어요. 방문자 수와 ‘끝까지 읽음’은 새 블로그부터 집계돼요.</p>' : ''}
+      </div>
+      <p class="note">관리자 페이지에 로그인한 기기에서 블로그를 보는 건 통계에 잡히지 않아요.</p>`;
+
+    document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { sortKey = th.dataset.k; drawStats(); });
+  }
+
+  /* ─── 글 관리 ─── */
+  function render(list) {
+    posts = list;
+    $('count').textContent = list.length;
+    $('list').innerHTML = list.map(p => `
+      <div class="post">
+        <button class="thumb" title="대표 사진 바꾸기" onclick="this.closest('.post').querySelector('.pick').hidden ^= 1">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" />` : '<div class="ph"></div>'}<span>변경</span></button>
+        <div>
+          <div class="t"><a href="/#${esc(p.id)}" target="_blank">${esc(p.title)}</a></div>
+          <div class="d">${esc(p.date)} · ${/^https?:/.test(p.source || '') ? `<a href="${esc(p.source)}" target="_blank" style="color:inherit">링크드인 원문 ↗</a> · <button class="linkbtn" onclick="setSource('${esc(p.id)}')">수정</button>` : `<button class="linkbtn" onclick="setSource('${esc(p.id)}')">+ 링크드인 원문 링크 넣기</button>`}</div>
+        </div>
+        <div class="acts">
+          <select onchange="setCategory('${esc(p.id)}', this.value)">
+            ${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === p.category ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+          </select>
+          <button class="del" onclick="toggleEdit(this)">본문 수정</button>
+          <button class="del" onclick="remove('${esc(p.id)}', this)">삭제</button>
+        </div>
+        <div class="pick" hidden>${[...p.html.matchAll(/<img src="([^"]+)"/g)].map(m => `<img src="${esc(m[1])}" class="${m[1] === p.cover ? 'on' : ''}" loading="lazy" onclick="setCover('${esc(p.id)}', this.src)" />`).join('') || '<span class="hint">본문에 사진이 없어요.</span>'}</div>
+        <div class="edit" hidden data-id="${esc(p.id)}"></div>
+      </div>`).join('') || '<p class="hint">아직 글이 없습니다.</p>';
+  }
+
+  async function enter() {
+    try {
+      render(await api('GET'));
+      try { sessionStorage.setItem('hb_pw', pw); localStorage.setItem('hb_admin', '1'); } catch {}
+      $('login').hidden = true;
+      $('tabs').hidden = false;
+      let t = 'stats'; try { t = sessionStorage.getItem('hb_tab') || t; } catch {}
+      tab(t);
+      loadStats();
+    } catch (e) {
+      $('loginMsg').textContent = e.status === 401 ? '비밀번호가 틀렸습니다.' : e.message;
+    }
+  }
+
+  $('login').onsubmit = e => { e.preventDefault(); pw = $('pw').value; enter(); };
+
+  $('importForm').onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('importBtn'), msg = $('importMsg');
+    btn.disabled = true; btn.textContent = '가져오는 중…';
+    msg.className = 'msg'; msg.textContent = '';
+    try {
+      const post = await api('POST', { url: $('url').value.trim(), category: $('cat').value });
+      msg.className = 'msg ok';
+      msg.innerHTML = `게시 완료: <a href="/#${esc(post.id)}" target="_blank">${esc(post.title)}</a> (${esc(CATS[post.category])}) — 카테고리가 틀리면 아래 목록에서 바꿔 주세요.`;
+      $('url').value = '';
+      render(await api('GET'));
+    } catch (err) {
+      msg.className = 'msg err'; msg.textContent = err.message;
+    } finally {
+      btn.disabled = false; btn.textContent = '가져오기';
+    }
+  };
+
+  async function setCategory(id, category) {
+    try { await api('PATCH', { id, category }); render(await api('GET')); }
+    catch (e) { alert(e.message); }
+  }
+
+  async function setSource(id) {
+    const url = prompt('이 글의 링크드인 게시물 주소를 붙여넣으세요.\n(게시물 ⋯ → 게시물 링크 복사)');
+    if (!url) return;
+    if (!/^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\//.test(url.trim())) return alert('링크드인 주소가 아니에요.');
+    try { await api('PATCH', { id, source: url.trim() }); render(await api('GET')); }
+    catch (e) { alert(e.message); }
+  }
+
+  // 글자·이모티콘은 바로 고치고, 필요 없는 사진은 클릭 후 Delete로 지울 수 있음
+  function toggleEdit(btn) {
+    const box = btn.closest('.post').querySelector('.edit');
+    if (!(box.hidden = !box.hidden) && !box.innerHTML) {
+      const p = posts.find(x => x.id === box.dataset.id);
+      box.innerHTML = `<input value="${esc(p.title)}" aria-label="제목">
+        <div class="body" contenteditable="true">${p.html}</div>
+        <div class="row"><span class="hint">글을 클릭해서 바로 고치세요. 이모티콘은 윈도우키 + 마침표(.)로 넣을 수 있어요.</span>
+          <button class="del" onclick="const b = this.closest('.edit'); b.innerHTML = ''; b.hidden = true">취소</button>
+          <button class="btn" onclick="saveEdit(this)">저장</button></div>`;
+    }
+  }
+
+  async function saveEdit(btn) {
+    const box = btn.closest('.edit');
+    btn.disabled = true; btn.textContent = '저장 중…';
+    try { await api('PATCH', { id: box.dataset.id, title: box.querySelector('input').value, html: box.querySelector('.body').innerHTML }); render(await api('GET')); }
+    catch (e) { alert(e.message); btn.disabled = false; btn.textContent = '저장'; }
+  }
+
+  async function setCover(id, cover) {
+    try { await api('PATCH', { id, cover }); render(await api('GET')); }
+    catch (e) { alert(e.message); }
+  }
+
+  async function remove(id, btn) {
+    if (!confirm('이 글을 블로그에서 삭제할까요? 되돌릴 수 없습니다.')) return;
+    btn.disabled = true;
+    try { await api('DELETE', { id }); render(await api('GET')); }
+    catch (e) { alert(e.message); btn.disabled = false; }
+  }
+
+  if (pw) enter();
+</script>
+</body>
+</html>

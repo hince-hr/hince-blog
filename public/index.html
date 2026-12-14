@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>hince — people & culture</title>
+<meta name="description" content="힌스에서 일하는 사람들의 장면. 런치앤런, 타운홀, 그리고 매일의 순간들." />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="favicon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#FBF9F8;--card:#fff;--ink:#1D1716;--ink2:#7C706C;--line:#EDE6E3;
+    --rose:#A36B66;--blush:#F3E2DE;--blush2:#EBD3CE;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--head:var(--sans);--hw:750;
+    --accent:var(--sans);--as:normal;--aw:var(--hw);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+  .logo{display:block;width:72px;height:22px;background:var(--rose);-webkit-mask:url(logo.png) left center/contain no-repeat;mask:url(logo.png) left center/contain no-repeat}
+  .serif{font-family:var(--accent);font-weight:var(--aw)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--card);font-size:13px;font-weight:600}
+  .ep{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:0}
+
+  /* ── 헤더 ── */
+  header{position:sticky;top:12px;z-index:20;padding:0 24px;margin-top:12px}
+  .bar{max-width:1312px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 10px 0 24px;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 24px #1d17160d}
+  .cats{display:flex;gap:4px}
+  .cats button{height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink2);transition:background .2s,color .2s;white-space:nowrap}
+  .cats button:hover{color:var(--ink);background:var(--bg)}
+  .cats button.on{color:var(--ink);background:var(--blush);font-weight:600}
+  .cats sup{font-size:10px;margin-left:2px;opacity:.6}
+  .cta{height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}
+  .cta:hover{background:var(--rose)}
+  .cats-m{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:20px}
+  .cats-m::-webkit-scrollbar{display:none}
+  .cats-m button{flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  .cats-m button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* ── 히어로 ── */
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:88px 0 48px}
+  .hero h1{font-family:var(--head);font-size:clamp(40px,6vw,88px);font-weight:var(--hw);line-height:1.05;letter-spacing:-.055em}
+  .hero h1 em{font-family:var(--accent);font-weight:var(--aw);font-style:var(--as);color:var(--rose);}
+  .hero p{max-width:340px;font-size:16px;line-height:1.7;color:var(--ink2)}
+
+  /* ── 대표 글 ── */
+  .feature{display:grid;grid-template-columns:1.45fr 1fr;border-radius:32px;overflow:hidden;background:var(--blush);margin-bottom:72px;animation:rise .7s var(--ease) both}
+  .feature .img{position:relative;min-height:520px;overflow:hidden}
+  .feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .feature:hover img{transform:scale(1.03)}
+  .feature .txt{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+  .feature .new{font-size:13px;font-weight:700;color:var(--rose);letter-spacing:.06em}
+  .feature h2{font-family:var(--head);margin-top:16px;font-size:clamp(28px,2.8vw,42px);font-weight:var(--hw);line-height:1.25;letter-spacing:-.045em}
+  .feature p{margin-top:16px;font-size:16px;line-height:1.7;color:#6E5652}
+  .feature .row{display:flex;gap:8px;align-items:center}
+  .read{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+  .read i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;transition:transform .3s var(--ease)}
+  .feature:hover .read i{transform:translateX(4px)}
+
+  /* ── 섹션 제목 ── */
+  .sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 24px}
+  .sec h3{font-family:var(--head);font-size:clamp(28px,3vw,40px);font-weight:var(--hw);letter-spacing:-.045em}
+  .sec h3 .serif{font-size:inherit;font-style:var(--as);font-weight:var(--aw);color:var(--rose)}
+  .sec span{font-size:14px;color:var(--ink2)}
+
+  /* ── 그리드 (가로로 넓은 칸 섞기) ── */
+  .grid{container-type:inline-size;display:grid;grid-template-columns:repeat(4,1fr);gap:40px 16px;grid-auto-flow:dense}
+  .card{display:block;min-width:0;animation:rise .6s var(--ease) both}
+  .card .img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--blush2)}
+  .card.wide{grid-column:span 2}
+  /* 넓은 칸도 옆 칸과 높이가 같도록: (컨테이너폭-간격3개)/4 × 1.25 */
+  .card.wide .img{aspect-ratio:auto;height:calc((100cqi - 48px) / 4 * 1.25)}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .card:hover img{transform:scale(1.05)}
+  .card .tag{position:absolute;top:14px;left:14px}
+  .card .meta{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--ink2)}
+  .card h4{font-family:var(--head);margin-top:6px;font-size:18px;font-weight:650;line-height:1.45;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+  .card.wide h4{font-size:22px}
+  .card:hover h4{color:var(--rose)}
+  .ph{width:100%;height:100%;display:grid;place-items:center;color:var(--rose)}
+  .sk{background:linear-gradient(90deg,var(--blush) 0%,#f8efed 50%,var(--blush) 100%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+  .empty{grid-column:1/-1;padding:96px 0;text-align:center;color:var(--ink2)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  /* ── 인터뷰 띠 ── */
+  .voices{margin:88px 0;padding:72px 0;background:var(--ink);color:#fff}
+  .voices .sec span{color:#ffffff80}
+  .voices .sec h3 .serif{color:#E2B5AE}
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .quote{display:flex;gap:28px;align-items:stretch;padding:20px;border-radius:28px;background:#ffffff0d;transition:background .3s}
+  .quote:hover{background:#ffffff17}
+  .quote .img{width:38%;flex-shrink:0;aspect-ratio:4/5;border-radius:18px;overflow:hidden}
+  .quote img{width:100%;height:100%;object-fit:cover}
+  .quote .txt{display:flex;flex-direction:column;justify-content:space-between;padding:12px 8px 8px 0}
+  .quote .mark{font-family:var(--accent);font-size:96px;line-height:.6;color:#E2B5AE}
+  .quote h4{font-family:var(--head);font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.35;letter-spacing:-.04em}
+  .quote small{font-size:14px;color:#ffffff99;line-height:1.6}
+
+  /* ── 채용 ── */
+  .join{margin:96px 0 0;border-radius:32px;background:var(--blush);padding:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  .join h2{font-family:var(--head);font-size:clamp(30px,4.4vw,60px);font-weight:var(--hw);letter-spacing:-.05em;line-height:1.1}
+  .join h2 em{font-family:var(--accent);font-weight:var(--aw);font-style:var(--as);color:var(--rose)}
+  .join p{margin-top:14px;color:#6E5652}
+  .join .cta{height:56px;padding:0 28px;font-size:15px}
+  footer{display:flex;justify-content:space-between;align-items:center;padding:32px 0 40px;font-size:13px;color:var(--ink2)}
+  footer .logo{background:var(--ink2);width:56px;height:18px}
+
+  /* ── 글 읽기 ── */
+  #reader{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+  #reader.open{opacity:1;visibility:visible;transform:none}
+  .back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 6px;border-radius:999px;font-size:14px;font-weight:600}
+  .back:hover{background:var(--bg)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--rose);z-index:60}
+  .article{max-width:720px;margin:0 auto;padding:72px 24px 0}
+  .a-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+  .article h1{font-family:var(--head);margin-top:20px;font-size:clamp(30px,4.4vw,48px);font-weight:var(--hw);line-height:1.25;letter-spacing:-.045em}
+  .a-cover{max-width:1080px;margin:48px auto 0;padding:0 24px}
+  .a-cover img{width:100%;max-height:640px;object-fit:cover;border-radius:28px;display:block}
+  .prose{margin-top:48px;font-size:17px;line-height:1.9;color:#3A3130}
+  .prose p{margin-bottom:1.1em}
+  .prose>p:first-child{font-size:20px;line-height:1.7;color:var(--ink);font-weight:500}
+  .prose h1,.prose h2,.prose h3{color:var(--ink);letter-spacing:-.035em;line-height:1.4;margin:1.8em 0 .6em}
+  .prose h1{font-size:28px}.prose h2{font-size:24px}.prose h3{font-size:20px}
+  .prose ul,.prose ol{padding-left:1.3em;margin-bottom:1.1em}
+  .prose li{margin-bottom:.35em}
+  .prose li::marker{color:var(--rose)}
+  .prose strong{color:var(--ink);font-weight:650}
+  .prose a{color:var(--rose);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  .prose blockquote{margin:2em 0;padding:20px 24px;border-radius:16px;background:var(--blush);color:var(--ink);font-weight:500}
+  .prose img{display:block;width:100%;border-radius:16px;margin:16px 0}
+  .prose figcaption{font-size:13px;color:var(--ink2);text-align:center;margin:-4px 0 20px}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+  .prose code{background:var(--blush);padding:2px 6px;border-radius:6px;font-size:.88em}
+  .prose pre{background:var(--blush);border-radius:16px;padding:18px 20px;overflow-x:auto;font-size:14px;margin:1.4em 0}
+  .prose .callout{display:flex;gap:12px;background:var(--blush);border-radius:16px;padding:18px 20px;margin:1.4em 0}
+  .prose .cols{display:flex;gap:12px;margin:1em 0;align-items:flex-start}
+  .prose .cols>div{flex:1;min-width:0}
+  .prose .cols img{margin:0 0 12px}
+  .prose summary{cursor:pointer;font-weight:600}
+  .prose .link-card{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:14px;margin:1em 0;font-size:14px;color:var(--ink2);text-decoration:none}
+  .source{display:inline-flex;margin-top:24px;font-size:14px;color:var(--rose);font-weight:600}
+  .a-end{margin:64px 0 0;border-radius:24px;background:var(--blush);padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .a-end p{font-family:var(--head);font-size:18px;font-weight:700;letter-spacing:-.03em}
+  .a-end p span{display:block;margin-top:4px;font-size:14px;font-weight:400;color:#7A5E59}
+  .more{max-width:1360px;margin:96px auto 0;padding:0 24px}
+
+  /* ── 반응형 ── */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card.wide{grid-column:span 2}
+    .card.wide .img{height:auto;aspect-ratio:16/10}
+    .cats{display:none}
+    .cats-m{display:flex}
+    .feature{grid-template-columns:1fr}
+    .feature .img{min-height:0;aspect-ratio:4/3}
+    .feature .txt{padding:32px}
+    .quotes{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    .wrap{padding:0 16px}
+    header{padding:0 12px}
+    .bar{padding:0 8px 0 20px}
+    .hero{flex-direction:column;align-items:flex-start;gap:16px;padding:48px 0 28px}
+    .feature{border-radius:24px;margin-bottom:56px}
+    .feature .txt{padding:24px 22px 26px;gap:24px}
+    .grid{gap:28px 10px}
+    .card .img{border-radius:16px}
+    .card h4,.card.wide h4{font-size:15px}
+    .card .meta{font-size:12px;margin-top:10px}
+    .card .tag{display:none}
+    .voices{margin:64px 0;padding:56px 0}
+    .quote{flex-direction:column;gap:16px;padding:14px}
+    .quote .img{width:100%;aspect-ratio:16/10}
+    .join{padding:40px 28px;border-radius:24px;margin-top:64px}
+    .article{padding:44px 16px 0}
+    .a-cover{padding:0 16px;margin-top:32px}
+    .a-cover img{border-radius:20px}
+    .prose .cols{flex-direction:column}
+    .more{padding:0 16px}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="./" aria-label="hince 홈" onclick="if(location.hash){event.preventDefault();closeArticle()}"><span class="logo"></span></a>
+    <nav class="cats" id="cats" aria-label="카테고리"></nav>
+    <a data-ap="nav" class="cta" href="https://vivawave.career.greetinghr.com/ko/company" target="_blank" rel="noopener">채용 중인 포지션 ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>힌스에서 일하는<br>사람들의 <em>장면.</em></h1>
+    <p>런치앤런, 타운홀, 그리고 매일의 순간들. 힌스 서퍼들이 함께 만들어 가는 이야기를 기록합니다.</p>
+  </section>
+  <nav class="cats-m" id="catsM" aria-label="카테고리"></nav>
+  <div id="main"></div>
+</div>
+
+<div id="voices"></div>
+
+<div class="wrap">
+  <section class="join">
+    <div>
+      <h2>다음 장면의 주인공을<br><em>기다리고 있어요.</em></h2>
+      <p>힌스와 함께 배우고 성장할 서퍼를 찾습니다.</p>
+    </div>
+    <a data-ap="join" class="cta" href="https://vivawave.career.greetinghr.com/ko/company" target="_blank" rel="noopener">채용 공고 보기 →</a>
+  </section>
+  <footer><span class="logo" role="img" aria-label="hince"></span><span>© 2026 VIVAWAVE</span></footer>
+</div>
+
+<!-- 글 읽기 -->
+<div id="reader" role="dialog" aria-modal="true">
+  <div class="progress" id="progress"></div>
+  <header>
+    <div class="bar">
+      <button class="back" onclick="closeArticle()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>목록으로
+      </button>
+      <a data-ap="reader" class="cta" href="https://vivawave.career.greetinghr.com/ko/company" target="_blank" rel="noopener">채용 중인 포지션 ↗</a>
+    </div>
+  </header>
+  <div id="article"></div>
+  <section class="more"><div class="sec"><h3>다른 <span class="serif">stories</span></h3></div><div class="grid" id="moreGrid"></div></section>
+  <div class="wrap"><footer><span class="logo" role="img" aria-label="hince"></span><span>© 2026 VIVAWAVE</span></footer></div>
+</div>
+
+<script>
+  const CAT = {
+    lunch:     { label: 'Lunch & Learn', color: '#E39A7B' },
+    town:      { label: 'Town Hall',     color: '#8FA6C9' },
+    interview: { label: 'Interview',     color: '#B79BC9' },
+    life:      { label: 'Life',          color: '#9FBF9A' },
+    brand:     { label: 'Brand',         color: '#D2A679' },
+  };
+  const CAREERS = 'https://vivawave.career.greetinghr.com/ko/company';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = d => (d || '').slice(0, 10).replaceAll('-', '.');
+  const label = k => CAT[k]?.label || '';
+  const chip = k => `<span class="chip"><i class="dot" style="background:${CAT[k]?.color || '#ccc'}"></i>${esc(label(k))}</span>`;
+  const ARROW = '→';
+
+  /* "[Lunch & Learn #10 : FLOWER CLASS - …] 🌿" → { ep: '#10', title: 'FLOWER CLASS - …' } */
+  function clean(raw) {
+    let s = raw.replace(/[\[\]]/g, '').trim(), ep = '';
+    const m = s.match(/^(Special\s+)?Lunch\s*&\s*Learn\s*(#\d+)?\s*:\s*/i);
+    if (m) { ep = m[2] || 'Special'; s = s.slice(m[0].length); }
+    s = s.replace(/[\p{Extended_Pictographic}️‍]+/gu, '').replace(/\s+/g, ' ').trim();
+    return { ep, title: s || raw };
+  }
+
+  let posts = [], filter = 'all';
+
+  /* ─── 카드 ─── */
+  function card(p, i, wide) {
+    const { ep, title } = clean(p.title);
+    const img = p.cover ? `<img src="${esc(p.cover)}" alt="" ${i > 5 ? 'loading="lazy"' : ''}>` : `<div class="ph">${esc(label(p.category))}</div>`;
+    return `<a class="card ${wide ? 'wide' : ''}" href="#${esc(p.id)}" style="animation-delay:${Math.min(i, 10) * .04}s">
+      <div class="img">${img}${ep ? `<span class="tag ep">${esc(ep)}</span>` : ''}</div>
+      <div class="meta"><i class="dot" style="background:${CAT[p.category]?.color}"></i>${esc(label(p.category))} · ${fmt(p.date)}</div>
+      <h4>${esc(title)}</h4></a>`;
+  }
+
+  /* 7개마다 두 개씩 가로로 넓은 칸. 4칸 그리드의 마지막 줄이 비지 않도록 끝에서 넓은 칸 수를 맞춤 */
+  function gridHTML(list) {
+    const wide = list.map((_, i) => i % 7 === 0 || i % 7 === 4);
+    const cells = () => list.length + wide.filter(Boolean).length;
+    for (let j = list.length - 1; cells() % 4 && j >= 0; j--) {
+      if (cells() % 4 === 1) { const k = wide.lastIndexOf(true); if (k < 0) break; wide[k] = false; }
+      else if (!wide[j]) wide[j] = true;
+    }
+    return list.map((p, i) => card(p, i, wide[i])).join('');
+  }
+
+  function feature(p) {
+    const { ep, title } = clean(p.title);
+    return `<a class="feature" href="#${esc(p.id)}">
+      <div class="img"><img src="${esc(p.cover)}" alt=""></div>
+      <div class="txt">
+        <div><div class="new">LATEST STORY</div><h2>${esc(title)}</h2>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}</div>
+        <div class="row" style="justify-content:space-between">
+          <div class="row">${chip(p.category)}${ep ? `<span class="ep">${esc(ep)}</span>` : ''}<span style="font-size:13px;color:#6E5652">${fmt(p.date)}</span></div>
+          <span class="read"><i>${ARROW}</i></span>
+        </div>
+      </div></a>`;
+  }
+
+  function voices(list) {
+    if (!list.length) return '';
+    return `<section class="voices"><div class="wrap">
+      <div class="sec"><h3>서퍼들의 <span class="serif">voices</span></h3><span>힌스 사람들이 직접 말하는 일하는 방식</span></div>
+      <div class="quotes">${list.map(p => `
+        <a class="quote" href="#${esc(p.id)}">
+          <div class="img"><img src="${esc(p.cover)}" alt="" loading="lazy"></div>
+          <div class="txt"><div><div class="mark">“</div><h4>${esc(p.title.replace(/[“”"]/g, ''))}</h4></div><small>Interview · ${fmt(p.date)}<br>인터뷰 읽기 ${ARROW}</small></div>
+        </a>`).join('')}</div>
+    </div></section>`;
+  }
+
+  /* ─── 그리기 ─── */
+  function draw() {
+    const n = k => k === 'all' ? posts.length : posts.filter(p => p.category === k).length;
+    const btns = [['all', 'All'], ...Object.keys(CAT).map(k => [k, label(k)])]
+      .map(([k, l]) => `<button class="${k === filter ? 'on' : ''}" onclick="setFilter('${k}')">${l}<sup>${n(k)}</sup></button>`).join('');
+    $('cats').innerHTML = $('catsM').innerHTML = btns;
+
+    if (filter === 'all') {
+      const [first, ...rest] = posts;
+      const stories = rest.filter(p => p.category !== 'interview');
+      $('main').innerHTML = (first ? feature(first) : '')
+        + `<div class="sec"><h3>All <span class="serif">stories</span></h3><span>${posts.length}개의 이야기</span></div>`
+        + `<div class="grid">${gridHTML(stories)}</div>`;
+      $('voices').innerHTML = voices(posts.filter(p => p.category === 'interview'));
+    } else {
+      const list = posts.filter(p => p.category === filter);
+      $('main').innerHTML = `<div class="sec"><h3>${esc(label(filter))}</h3><span>${list.length}개의 이야기</span></div>`
+        + `<div class="grid">${list.length ? gridHTML(list) : '<p class="empty">아직 글이 없어요.</p>'}</div>`;
+      $('voices').innerHTML = '';
+    }
+  }
+
+  function setFilter(k) {
+    filter = k;
+    track({ t: 'filter', cat: k });
+    draw();
+    const top = $('catsM').offsetParent ? $('catsM').offsetTop - 90 : $('main').offsetTop - 100;
+    if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  }
+
+  /* ─── 글 읽기 ─── */
+  function openPost(p) {
+    const { ep, title } = clean(p.title);
+    // 본문 첫 사진이 대표 사진이면 위에 크게 띄우고 본문에서는 뺌
+    const html = (p.cover ? p.html.replace(/<img[^>]*>/, t => t.includes(`src="${p.cover}"`) ? '' : t) : p.html);
+    $('article').innerHTML = `
+      <div class="article">
+        <div class="a-meta">${chip(p.category)}${ep ? `<span class="ep">${esc(ep)}</span>` : ''}<span>${fmt(p.date)}</span></div>
+        <h1>${esc(title)}</h1>
+      </div>
+      ${p.cover ? `<div class="a-cover"><img src="${esc(p.cover)}" alt=""></div>` : ''}
+      <div class="article" style="padding-top:0">
+        <div class="prose">${html}</div>
+        ${/^https?:/.test(p.source || '') ? `<a class="source" href="${esc(p.source)}" target="_blank" rel="noopener">LinkedIn에서 보기 ↗</a>` : ''}
+        <div class="a-end"><p>힌스에서 함께 일해보고 싶다면<span>지금 열려 있는 포지션을 확인해 보세요.</span></p>
+          <a data-ap="article" class="cta" href="${CAREERS}" target="_blank" rel="noopener">채용 공고 보기</a></div>
+      </div>`;
+    const others = posts.filter(x => x.id !== p.id);
+    $('moreGrid').innerHTML = [...others.filter(x => x.category === p.category), ...others.filter(x => x.category !== p.category)]
+      .slice(0, 4).map((x, i) => card(x, i, false)).join('');
+    const r = $('reader');
+    r.classList.add('open');
+    r.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    document.title = `${title} — hince`;
+    endRead();
+    reading = { id: p.id, t0: Date.now(), done: false };
+    track({ t: 'view', id: p.id });
+  }
+
+  function closePost() {
+    endRead();
+    $('reader').classList.remove('open');
+    document.body.style.overflow = '';
+    document.title = 'hince — people & culture';
+  }
+
+  /* 직접 링크로 들어와도 사이트를 떠나지 않도록 history.back() 대신 해시만 지움 */
+  function closeArticle() {
+    history.pushState(null, '', location.pathname + location.search);
+    closePost();
+  }
+
+  function route() {
+    const p = posts.find(x => x.id === location.hash.slice(1));
+    p ? openPost(p) : closePost();
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('reader').classList.contains('open')) closeArticle(); });
+  $('reader').addEventListener('scroll', e => {
+    const el = e.target;
+    const depth = el.scrollTop / Math.max(el.scrollHeight - el.clientHeight, 1);
+    $('progress').style.width = `${depth * 100}%`;
+    // 본문 끝(채용 안내)까지 내려오면 완독. '다른 stories'가 아래에 있어 전체의 80% 지점이면 충분
+    if (reading && !reading.done && depth > .8) { reading.done = true; track({ t: 'done', id: reading.id }); }
+  });
+
+  /* ─── 통계: 관리자 본인 방문은 제외 ─── */
+  let reading = null;
+  function track(o) {
+    try { if (localStorage.getItem('hb_admin') || location.hostname === 'localhost') return; navigator.sendBeacon('/api/track', JSON.stringify(o)); } catch {}
+  }
+  function endRead() {
+    if (!reading) return;
+    if (!reading.paused) track({ t: 'read', id: reading.id, sec: (Date.now() - reading.t0) / 1000 });
+    reading = null;
+  }
+  // 탭을 숨기면 그때까지 읽은 시간을 보내고, 돌아오면 다시 잼 (조회수는 그대로)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && reading) { const r = reading; endRead(); reading = { ...r, paused: true }; }
+    else if (!document.hidden && reading?.paused) reading = { ...reading, t0: Date.now(), paused: false };
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-ap]');
+    if (a) track({ t: 'apply', from: a.dataset.ap, id: reading?.id || '' });
+  });
+  try {
+    if (!sessionStorage.getItem('hb_v')) {
+      sessionStorage.setItem('hb_v', '1');
+      let u = localStorage.getItem('hb_u'), isNew = !u;
+      if (!u) localStorage.setItem('hb_u', u = Math.random().toString(36).slice(2, 14));
+      const ref = document.referrer && new URL(document.referrer).host !== location.host ? document.referrer : '';
+      track({ t: 'visit', u, new: isNew, ref, utm: new URLSearchParams(location.search).get('utm_source') || '' });
+    }
+  } catch {}
+
+  /* ─── 시작 ─── */
+  $('main').innerHTML = `<div class="grid">${'<div class="card"><div class="img sk"></div></div>'.repeat(8)}</div>`;
+  fetch('/api/posts')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => { posts = data; draw(); route(); })
+    .catch(() => { $('main').innerHTML = `<p class="empty">글을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>`; });
+</script>
+</body>
+</html>
